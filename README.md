@@ -1,0 +1,87 @@
+# Econ Atlas v2.1 — hướng dẫn đưa website lên mạng
+
+Toàn bộ website nằm trong **một file duy nhất: `index.html`**. Không cần server, không cần cài đặt, không cần tài khoản Claude.
+
+## Cách nhanh nhất (2 phút): Netlify Drop
+
+1. Giải nén file `econ-atlas-site.zip` (nếu bạn nhận bản zip).
+2. Mở https://app.netlify.com/drop
+3. Kéo **cả thư mục `econ-atlas-site`** (thư mục có `index.html` bên trong) thả vào trang.
+4. Netlify cho bạn ngay một đường link dạng `https://ten-ngau-nhien.netlify.app`. Ai có link là dùng được.
+5. Muốn giữ link lâu dài và đổi tên: tạo tài khoản Netlify miễn phí, vào **Site configuration → Change site name** (ví dụ `econ-atlas-thong.netlify.app`).
+
+**Cập nhật bản mới trên Netlify:** vào site của bạn → tab **Deploys** → kéo thư mục mới vào ô *"Need to update your site? Drag and drop your site output folder here"*. Link cũ giữ nguyên.
+
+## Cách 2: GitHub Pages (miễn phí, dễ cập nhật)
+
+1. Tạo tài khoản GitHub, bấm **New repository**, đặt tên ví dụ `econ-atlas`, chọn **Public**.
+2. Bấm **Add file → Upload files**, kéo `index.html` (và README.md) vào, bấm **Commit**.
+3. Vào **Settings → Pages**, phần *Branch* chọn `main` và thư mục `/ (root)`, bấm **Save**.
+4. Sau khoảng 1 phút, website có ở `https://<tên-github>.github.io/econ-atlas/`.
+
+Cập nhật sau này: upload file `index.html` mới đè lên file cũ.
+
+## Cách 3: Vercel
+
+Vào https://vercel.com/new, đăng nhập bằng GitHub, chọn repository ở cách 2 rồi bấm **Deploy**.
+
+## Tên miền riêng (tuỳ chọn)
+
+Mua tên miền (khoảng 10–20 USD/năm, ví dụ ở Cloudflare, Namecheap hoặc PA Vietnam), rồi trong Netlify, GitHub Pages hoặc Vercel chọn **Custom domain** và làm theo hướng dẫn trỏ DNS.
+
+## Xem thử trên máy trước khi đưa lên
+
+Bấm đúp mở `index.html` bằng Chrome, Safari hoặc Edge là chạy. Tìm paper qua OpenAlex và tải dữ liệu World Bank cần có mạng internet.
+
+## Website có gì
+
+- **Cung thiên văn 3D:** 17 lĩnh vực kinh tế học, khoảng 120 chủ đề và 360 tiểu mục có sơ đồ, công thức hiển thị bằng ký hiệu toán (MathJax), ví dụ thực tế, quiz và ghi chú riêng.
+- **Tìm tài liệu:**
+  - Kết quả thật từ **OpenAlex** (hàng trăm triệu bài báo khoa học), có số lần được trích dẫn, link nhà xuất bản và link bản đọc miễn phí nếu có.
+  - Nút tìm nhanh trên Google Scholar, Semantic Scholar, RePEc, NBER, SSRN, JSTOR, CORE, arXiv và Google Books.
+  - Lưu tài liệu vào kệ riêng.
+- **Econ Lab:**
+  - Lập kế hoạch nghiên cứu (tự chọn thiết kế nhận dạng và tạo sẵn do-file Stata).
+  - Danh mục 35 nguồn dữ liệu, và nút tải dữ liệu World Bank thẳng vào Lab.
+  - Xử lý dữ liệu: gen, keep if, reshape, merge.
+  - Phân tích: hồi quy OLS/FE/cluster có diễn giải tự động, DiD 2×2, staggered DiD theo Callaway–Sant'Anna kèm TWFE event study.
+  - Biểu đồ, 10 công cụ tính toán, 5 trình mô phỏng.
+  - Tải bảng, biểu đồ và dữ liệu về máy (CSV, PNG, SVG).
+
+## Lưu ý
+
+- **Thư viện bên ngoài:** website tải một số thư viện từ CDN công khai (three.js, MathJax, Google Fonts), nên lần đầu mở cần có mạng.
+- **Dữ liệu cá nhân:** ghi chú và kệ tài liệu riêng được lưu trên trình duyệt của từng người xem (localStorage). Dữ liệu người dùng tải lên Lab chỉ được xử lý trên máy của họ, không gửi đi đâu.
+- **Kết quả trong Lab:** ước lượng trong Lab dùng để khám phá dữ liệu. Với bài nộp chính thức, nên chạy lại bằng Stata (`reghdfe`, `csdid`…).
+
+## Có gì mới trong v2.1
+
+**Tiếng Việt toàn bộ**
+- Toàn bộ giao diện, 17 lĩnh vực, các chủ đề và tiểu mục, biểu đồ, ví dụ, quiz, Econ Lab, công cụ tính, mô phỏng và phần diễn giải kết quả hồi quy/DiD đều đã chuyển sang tiếng Việt.
+- Giữ nguyên tiếng Anh ở những chỗ nên giữ: tên sách và bài báo gốc, tên tác giả, tên tạp chí, mã lệnh Stata và tên biến trong dữ liệu.
+- Tìm kiếm OpenAlex vẫn gửi từ khóa tiếng Anh ở phía sau để ra kết quả đúng.
+- Đổi phông chữ nội dung sang **Be Vietnam Pro** để dấu tiếng Việt hiển thị chuẩn và đẹp (phông cũ không hỗ trợ đầy đủ tiếng Việt).
+
+**Mượt và nhanh hơn**
+- Sửa lỗi trên màn hình độ phân giải cao (điện thoại, MacBook Retina): bản đồ 3D trước đây bị phóng to gấp đôi và lệch khỏi màn hình; nay nằm đúng giữa.
+- Tạm dừng vẽ 3D khi chuyển sang tab khác hoặc khi đang mở Econ Lab, nên đỡ tốn pin và CPU.
+- Tự giảm độ phân giải khi máy yếu bị giật, để giữ chuyển động mượt.
+- Cập nhật các đường nối giữa hành tinh hiệu quả hơn, không tạo lại dữ liệu mỗi khung hình.
+- Kết nối sớm tới máy chủ phông chữ và thư viện (preconnect) để trang mở nhanh hơn.
+- Có nguồn dự phòng (unpkg) nếu CDN chính của three.js không tải được.
+
+**Rõ ràng hơn**
+- Màn hình chờ "Đang tải bản đồ 3D…" thay vì màn hình đen lúc mới mở.
+- Thông báo rõ ràng nếu trình duyệt tắt JavaScript.
+- Khoảng cách dòng thoáng hơn cho tiêu đề có dấu, viền nổi bật khi dùng bàn phím (Tab) để dễ thao tác.
+- Mô tả trang (khi chia sẻ link lên Facebook, Zalo…) bằng tiếng Việt.
+
+## Cập nhật qua GitHub (tự động lên Netlify)
+
+Trang này nằm trong kho GitHub `econ-atlas`. Sau khi đã nối Netlify với kho (chỉ làm một lần):
+
+1. Vào https://github.com/Thongpham180604/econ-atlas, mở file `index.html`, bấm biểu tượng bút chì để sửa, hoặc **Add file → Upload files** để thả file mới đè lên.
+2. Bấm **Commit changes**.
+3. Khoảng 30 giây sau Netlify tự cập nhật website. Không cần tải file lên Netlify nữa.
+
+Nối Netlify với GitHub (một lần): vào https://app.netlify.com → **Add new project → Import an existing project → GitHub** → chọn kho `econ-atlas` → để trống *Build command*, *Publish directory* là `.` → **Deploy**.
