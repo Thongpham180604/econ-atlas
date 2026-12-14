@@ -1,4 +1,4 @@
-# Econ Atlas v2.1 — hướng dẫn đưa website lên mạng
+# Econ Atlas v2.2 — hướng dẫn đưa website lên mạng
 
 Toàn bộ website nằm trong **một file duy nhất: `index.html`**. Không cần server, không cần cài đặt, không cần tài khoản Claude.
 
@@ -53,6 +53,14 @@ Bấm đúp mở `index.html` bằng Chrome, Safari hoặc Edge là chạy. Tìm
 - **Thư viện bên ngoài:** website tải một số thư viện từ CDN công khai (three.js, MathJax, Google Fonts), nên lần đầu mở cần có mạng.
 - **Dữ liệu cá nhân:** ghi chú và kệ tài liệu riêng được lưu trên trình duyệt của từng người xem (localStorage). Dữ liệu người dùng tải lên Lab chỉ được xử lý trên máy của họ, không gửi đi đâu.
 - **Kết quả trong Lab:** ước lượng trong Lab dùng để khám phá dữ liệu. Với bài nộp chính thức, nên chạy lại bằng Stata (`reghdfe`, `csdid`…).
+
+
+## Có gì mới trong v2.2
+
+- **Quả cầu Cung & Cầu mới:** bề mặt chuyển động như một ngôi sao, nửa vàng (cung) và nửa xanh (cầu) xoáy vào nhau, có đường sáng ở chỗ hai bên gặp nhau. Hai đường cung, cầu phát sáng, có các đốm sáng chạy dần về điểm cân bằng, và điểm cân bằng toả gợn sóng như nhịp tim.
+- **Đổi ngôn ngữ VI / EN:** nút ở thanh công cụ (góc dưới bên trái trên máy tính, dưới ô tìm kiếm trên điện thoại). Trang nhớ lựa chọn cho lần mở sau. Bản tiếng Anh là `en.html`.
+- **Chạy trên mọi thiết bị:** nếu máy không hỗ trợ đồ hoạ 3D (WebGL), các lĩnh vực hiện thành danh sách để bấm, mọi tính năng khác vẫn dùng được. Nếu card đồ hoạ bị lỗi giữa chừng, trang tự tải lại.
+- Đã kiểm tra lại toàn bộ nội dung: 18 lĩnh vực, 360 tiểu mục, biểu đồ nào cũng vẽ được, lĩnh vực nào cũng có tài liệu đọc.
 
 ## Có gì mới trong v2.1
 
