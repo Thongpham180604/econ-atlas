@@ -18,6 +18,10 @@
 <meta property="og:description" content="Khám phá kinh tế học trong không gian 3D: lý thuyết, biểu đồ, tài liệu đọc và phòng Lab kinh tế lượng.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230d0e15'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%235b7cff'/%3E%3Cellipse cx='32' cy='32' rx='27' ry='9' fill='none' stroke='%23e8b24a' stroke-width='3' transform='rotate(-20 32 32)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -479,6 +483,50 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .fcmeta{display:flex;gap:12px;align-items:center;color:var(--muted);font:500 12.5px var(--f-body)}
 .fcmeta button{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;font:inherit}
 @media (prefers-reduced-motion:reduce){.fcin{transition:none}}
+
+/* v2.5 · learning path, print, shortcuts */
+.lpath{margin:4px 2px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(236,232,225,.035);padding:12px 14px}
+.lpath summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:8px}
+.lpath summary::-webkit-details-marker{display:none}
+.lpath summary b{font:700 15px var(--f-body);display:flex;justify-content:space-between;align-items:center}
+.lpath summary b::after{content:"▾";color:var(--muted);font-size:12px;transition:transform .2s}
+.lpath:not([open]) summary b::after{transform:rotate(-90deg)}
+.lpath .ovr{font:500 12px var(--f-body);color:var(--soft)}
+.lpath .progbar{max-width:none}
+.lstage{margin-top:12px}
+.lstage h6{margin:0 0 6px;font:600 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lrowf{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:9px;padding:6px 8px;color:var(--paper);font:500 13px var(--f-body);cursor:pointer;text-align:left}
+.lrowf:hover{background:rgba(236,232,225,.06)}
+.lrowf i{width:9px;height:9px;border-radius:50%;background:var(--fc);box-shadow:0 0 8px var(--fc)}
+.lrowf .mini{height:4px;border-radius:99px;background:rgba(236,232,225,.1);overflow:hidden;min-width:60px}
+.lrowf .mini u{display:block;height:100%;background:var(--fc);text-decoration:none}
+.lrowf small{color:var(--muted);font:500 11.5px var(--f-mono,monospace)}
+.lrowf.next{background:color-mix(in srgb,var(--fc) 14%,transparent)}
+.lrowf.next small::after{content:" ←";color:var(--fc)}
+.printbtn{background:none;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:4px 10px;font:500 11.5px var(--f-body);cursor:pointer;white-space:nowrap}
+.printbtn:hover{color:var(--paper)}
+.kmodal{position:fixed;inset:0;z-index:58;display:grid;place-items:center;padding:16px;background:rgba(8,9,15,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.kbox{width:min(420px,100%);background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.kbox h2{margin:0 0 12px;font:700 20px var(--f-display);display:flex;justify-content:space-between;align-items:center}
+.kbox .close{position:static}
+.kbox dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;align-items:center}
+.kbox dt kbd{display:inline-block;min-width:28px;text-align:center;padding:3px 8px;border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;font:600 12px var(--f-mono,monospace);color:var(--paper)}
+.kbox dd{margin:0;color:var(--soft);font-size:13.5px}
+#printArea{display:none}
+@media print{
+  @page{margin:16mm}
+  body.printing{background:#fff!important;color:#111!important;overflow:visible!important}
+  body.printing > *:not(#printArea){display:none!important}
+  body.printing #printArea{display:block;font:11pt/1.55 "Be Vietnam Pro",system-ui,sans-serif;color:#111}
+  #printArea h1{font:700 24pt/1.1 "Bricolage Grotesque",sans-serif;margin:0 0 4pt;color:#111;letter-spacing:-.01em}
+  #printArea .pmeta{color:#555;font-size:9pt;margin:0 0 14pt}
+  #printArea h2{font:700 14pt/1.25 "Bricolage Grotesque",sans-serif;margin:16pt 0 2pt;color:#111;break-after:avoid}
+  #printArea .pintro{color:#444;font-style:italic;margin:0 0 6pt}
+  #printArea h3{font:600 11.5pt/1.3 "Be Vietnam Pro",sans-serif;margin:8pt 0 2pt;break-after:avoid}
+  #printArea p,#printArea li{margin:0 0 4pt;orphans:3;widows:3}
+  #printArea .pmodel{border:1px solid #bbb;border-radius:6pt;padding:8pt 10pt;margin-top:14pt;break-inside:avoid}
+  #printArea pre{white-space:pre-wrap;font:9pt/1.4 "JetBrains Mono",monospace;background:#f3f3f3;padding:6pt;border-radius:4pt}
+}
 </style>
 </head>
 <body>
@@ -492,7 +540,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 <div class="ui">
   <header class="brand">
-    <span class="eyebrow">Bản đồ &amp; phòng Lab kinh tế học · v2.4</span>
+    <span class="eyebrow">Bản đồ &amp; phòng Lab kinh tế học · v2.5</span>
     <div class="titlerow"><h1>Econ <em>Atlas</em></h1><span class="lang" role="group" aria-label="Ngôn ngữ"><a href="index.html?lang=vi" hreflang="vi" lang="vi" title="Tiếng Việt" data-lang="vi" aria-current="true">VI</a><a href="en.html" hreflang="en" lang="en" title="English" data-lang="en">EN</a></span></div>
     <p class="lede">Mười bảy thế giới kinh tế học xoay quanh tâm cung – cầu. Bấm vào một quả cầu bất kỳ để mở lý thuyết, tình huống và tài liệu đọc.</p>
     <label class="search" for="q">
@@ -3526,6 +3574,53 @@ openGloss=function(){__og();const m=document.querySelector(".gmodal");if(!m||m.q
     else if(e.key==="ArrowRight"){out.querySelector('[data-fc="know"]')?.click();}else if(e.key==="ArrowLeft"){out.querySelector('[data-fc="again"]')?.click();}});
 };
 {const gb=document.getElementById("openGloss");if(gb)gb.onclick=()=>openGloss();}
+
+/* ===== v2.5 · learning path, print / PDF, keyboard shortcuts ===== */
+const T5={path:"Lộ trình học gợi ý",overall:(d,t)=>`Bạn đã xem ${d}/${t} tiểu mục (${t?Math.round(d/t*100):0}%)`,stages:{"s1": "1 · Nền tảng", "s2": "2 · Công cụ phân tích", "s3": "3 · Ứng dụng chính", "s4": "4 · Mở rộng"},next:"Học tiếp",print:"In / PDF",printed:(d)=>`In từ Econ Atlas · ${d}`,keys:"Phím tắt",keyrows:[["/", "Tìm kiếm"], ["G", "Mở từ điển thuật ngữ"], ["L", "Mở Econ Lab"], ["H", "Về trang chủ"], ["P", "In lĩnh vực đang mở"], ["?", "Xem bảng phím tắt"], ["Esc", "Đóng cửa sổ đang mở"]],close:"Đóng",model:"Mô hình chính"}, LPATH=[["s1", ["core", "micro", "macro"]], ["s2", ["metrics", "methods"]], ["s3", ["labour", "public", "trade", "intl", "finance", "dev"]], ["s4", ["env", "behav", "game", "polecon", "health", "urban", "history"]]];
+const __cnt=id=>{const c=INFO[id].c,tot=c.reduce((n,x)=>n+x[2].length,0),d=(seen[id]||[]).filter(k=>{const[i,j]=k.split(".").map(Number);return c[i]&&c[i][2][j];}).length;return[d,tot];};
+function pathHTML(){let D=0,TT=0,nextId=null;
+  const rows=LPATH.map(([s,ids])=>`<div class="lstage"><h6>${T5.stages[s]}</h6>${ids.filter(id=>F[id]&&INFO[id]).map(id=>{const[d,t]=__cnt(id);D+=d;TT+=t;const isNext=!nextId&&d<t;if(isNext)nextId=id;
+    return `<button type="button" class="lrowf${isNext?" next":""}" data-lp="${id}" style="--fc:${F[id].color}"><i></i><span>${esc(F[id].name)}</span><small>${d}/${t}</small><span class="mini" style="grid-column:2/4"><u style="width:${t?Math.round(d/t*100):0}%"></u></span></button>`;}).join("")}</div>`).join("");
+  let open=true;try{open=localStorage.getItem("atlas.pathClosed")!=="1";}catch(e){}
+  return `<details class="lpath"${open?" open":""}><summary><b>${T5.path}</b><span class="ovr">${T5.overall(D,TT)}</span><div class="progbar"><i style="width:${TT?Math.round(D/TT*100):0}%;background:var(--teal)"></i></div></summary>${rows}</details>`;}
+const __home5=showHome;
+showHome=function(){__home5();list.insertAdjacentHTML("afterbegin",pathHTML());
+  const dt=list.querySelector(".lpath");if(dt)dt.addEventListener("toggle",()=>{try{localStorage.setItem("atlas.pathClosed",dt.open?"0":"1");}catch(e){}});};
+list.addEventListener("click",e=>{const b=e.target.closest("[data-lp]");if(!b)return;qEl.value="";highlight(null);showField(b.dataset.lp);});
+/* print / save as PDF: a clean, light, text-only copy of the field's theory */
+function printField(id){id=id||activeField;if(!id||!INFO[id])return;const d=INFO[id],f=F[id];
+  let pa=document.getElementById("printArea");if(!pa){pa=document.createElement("div");pa.id="printArea";document.body.appendChild(pa);}
+  const now=new Date(),ds=now.toLocaleDateString(document.documentElement.lang||"vi");
+  pa.innerHTML=`<h1>${esc(f.name)}</h1><p class="pmeta">${esc(f.blurb)}<br>${T5.printed(ds)} · ${esc(location.href.split("#")[0])}#${id}</p>`
+   +d.c.map(([t,intro,subs],i)=>`<h2>${String(i+1).padStart(2,"0")} · ${esc(t)}</h2><p class="pintro">${M(intro)}</p>`+subs.map(([h,p,code])=>`<h3>${esc(h)}</h3>${richText(p)}${code?`<pre>${esc(code)}</pre>`:""}`).join("")).join("")
+   +`<div class="pmodel"><b>${T5.model} · ${esc(d.m[0])}</b><p>${M(d.m[1])}</p><p>${M(d.m[2])}</p></div>`;
+  document.body.classList.add("printing");
+  const done=()=>{document.body.classList.remove("printing");removeEventListener("afterprint",done);};
+  addEventListener("afterprint",done);
+  try{window.print();}catch(e){done();}
+  setTimeout(()=>{if(!matchMedia("print").matches)done();},1500);}
+const __show5=showField;
+showField=function(id,tab){__show5(id,tab);const p=head.querySelector(".prog");if(p&&!p.querySelector(".printbtn")){const sb=p.querySelector(".sharebtn");(sb||p).insertAdjacentHTML(sb?"beforebegin":"beforeend",`<button type="button" class="printbtn">${T5.print}</button>`);}};
+head.addEventListener("click",e=>{if(e.target.closest(".printbtn"))printField();});
+/* keyboard shortcuts */
+function openKeys(){if(document.querySelector(".kmodal"))return;const m=document.createElement("div");m.className="kmodal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label",T5.keys);
+  m.innerHTML=`<div class="kbox"><h2>${T5.keys}<button class="close" type="button" aria-label="${T5.close}">×</button></h2><dl>${T5.keyrows.map(([k,v])=>`<dt><kbd>${k}</kbd></dt><dd>${v}</dd>`).join("")}</dl></div>`;
+  document.body.appendChild(m);const close=()=>{m.remove();document.removeEventListener("keydown",ek,true);};const ek=e=>{if(e.key==="Escape"){e.stopPropagation();close();}};
+  document.addEventListener("keydown",ek,true);m.addEventListener("click",e=>{if(e.target===m||e.target.closest(".close"))close();});m.querySelector(".close").focus();}
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;const t=document.activeElement,tag=t&&t.tagName;
+  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||(t&&t.isContentEditable))return;
+  if(document.querySelector(".gmodal,.kmodal,.dgmodal"))return;
+  const k=e.key.toLowerCase(),labOn=!labEl.hidden;
+  if(e.key==="?"){e.preventDefault();openKeys();}
+  else if(labOn)return;
+  else if(k==="g"){e.preventDefault();openGloss();}
+  else if(k==="l"){e.preventDefault();labOpen();}
+  else if(k==="h"){e.preventDefault();qEl.value="";goHome();}
+  else if(k==="p"&&activeField){e.preventDefault();printField();}
+});
+if(!activeField&&!qEl.value&&!location.hash)showHome();
+{const h=document.getElementById("hintText");if(h&&matchMedia("(pointer:fine)").matches)h.title="Bấm ? để xem phím tắt";}
 </script>
 </body>
 </html>

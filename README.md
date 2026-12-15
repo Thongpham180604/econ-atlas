@@ -1,4 +1,4 @@
-# Econ Atlas v2.4 — hướng dẫn đưa website lên mạng
+# Econ Atlas v2.5 — hướng dẫn đưa website lên mạng
 
 Toàn bộ website nằm trong **một file duy nhất: `index.html`**. Không cần server, không cần cài đặt, không cần tài khoản Claude.
 
@@ -56,6 +56,16 @@ Bấm đúp mở `index.html` bằng Chrome, Safari hoặc Edge là chạy. Tìm
 
 
 
+
+
+## Có gì mới trong v2.5
+
+- **Lộ trình học gợi ý** ở đầu bảng Kinh điển: 4 chặng (Nền tảng → Công cụ phân tích → Ứng dụng chính → Mở rộng), mỗi lĩnh vực có thanh tiến độ, lĩnh vực nên học tiếp được tô sáng. Có tổng tiến độ trên 390 tiểu mục.
+- **In / lưu PDF:** nút "In / PDF" trong mỗi lĩnh vực tạo bản in sạch, nền trắng, đủ toàn bộ lý thuyết. Chọn "Lưu dưới dạng PDF" trong hộp thoại in để có file PDF.
+- **Phím tắt** (trên máy tính): `/` tìm kiếm, `G` từ điển, `L` mở Lab, `H` về trang chủ, `P` in lĩnh vực đang mở, `?` xem bảng phím tắt, `Esc` đóng cửa sổ.
+- **Ảnh xem trước khi chia sẻ link** (`og-image.png`), trang 404 riêng, `robots.txt`.
+
+Lưu ý về ảnh xem trước: Facebook cần địa chỉ ảnh đầy đủ. Khi đã có link Netlify chính thức, sửa dòng `og:image` trong `index.html` và `en.html` thành `https://<tên-site>.netlify.app/og-image.png`.
 
 ## Có gì mới trong v2.4
 
