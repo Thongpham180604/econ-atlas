@@ -1,4 +1,4 @@
-# Econ Atlas v2.3 — hướng dẫn đưa website lên mạng
+# Econ Atlas v2.4 — hướng dẫn đưa website lên mạng
 
 Toàn bộ website nằm trong **một file duy nhất: `index.html`**. Không cần server, không cần cài đặt, không cần tài khoản Claude.
 
@@ -55,6 +55,17 @@ Bấm đúp mở `index.html` bằng Chrome, Safari hoặc Edge là chạy. Tìm
 - **Kết quả trong Lab:** ước lượng trong Lab dùng để khám phá dữ liệu. Với bài nộp chính thức, nên chạy lại bằng Stata (`reghdfe`, `csdid`…).
 
 
+
+
+## Có gì mới trong v2.4
+
+- **Cài như ứng dụng:** trên Chrome/Edge (máy tính, Android) bấm nút "⤓ Cài ứng dụng" ở thanh công cụ. Trên iPhone/iPad: mở bằng Safari → nút Chia sẻ → **Thêm vào MH chính**. Ứng dụng có biểu tượng riêng, mở toàn màn hình.
+- **Dùng được khi mất mạng:** sau lần mở đầu tiên, trang và thư viện 3D được lưu lại, nên lần sau mất mạng vẫn mở được. Tìm bài báo OpenAlex và dữ liệu World Bank vẫn cần mạng.
+- **Link chia sẻ từng lĩnh vực:** địa chỉ trang tự đổi theo lĩnh vực đang mở, ví dụ `.../#trade` hay `.../en.html#labour`. Nút **Sao chép link** trong bảng lĩnh vực để gửi cho bạn bè; người nhận mở ra là vào thẳng lĩnh vực đó. Đổi VI/EN vẫn giữ nguyên lĩnh vực.
+- **Thẻ ôn tập:** trong Từ điển thuật ngữ, chọn **Ôn tập thẻ**. Bấm thẻ để lật, chọn "Đã nhớ" hoặc "Chưa nhớ" (phím → và ←). Thẻ chưa nhớ quay lại cuối bộ.
+- **Lưu điểm trắc nghiệm cao nhất** cho từng lĩnh vực, hiện ngay dưới tên lĩnh vực.
+
+Các file mới: `manifest.webmanifest`, `sw.js` (chế độ ngoại tuyến), thư mục `icons/`. Khi kéo thả lên Netlify, nhớ kéo **cả thư mục**.
 
 ## Có gì mới trong v2.3
 
