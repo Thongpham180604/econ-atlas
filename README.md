@@ -1,4 +1,4 @@
-# Econ Atlas v2.2 — hướng dẫn đưa website lên mạng
+# Econ Atlas v2.3 — hướng dẫn đưa website lên mạng
 
 Toàn bộ website nằm trong **một file duy nhất: `index.html`**. Không cần server, không cần cài đặt, không cần tài khoản Claude.
 
@@ -54,6 +54,17 @@ Bấm đúp mở `index.html` bằng Chrome, Safari hoặc Edge là chạy. Tìm
 - **Dữ liệu cá nhân:** ghi chú và kệ tài liệu riêng được lưu trên trình duyệt của từng người xem (localStorage). Dữ liệu người dùng tải lên Lab chỉ được xử lý trên máy của họ, không gửi đi đâu.
 - **Kết quả trong Lab:** ước lượng trong Lab dùng để khám phá dữ liệu. Với bài nộp chính thức, nên chạy lại bằng Stata (`reghdfe`, `csdid`…).
 
+
+
+## Có gì mới trong v2.3
+
+- **Thêm kiến thức:** 14 chủ đề mới với 42 tiểu mục, mỗi tiểu mục có biểu đồ riêng (ví dụ: chuỗi giá trị toàn cầu, nợ công và r so với g, bong bóng và khủng hoảng 2008, công nghệ và việc làm, nhà ở, Đổi Mới). Thêm 30 tài liệu đọc kinh điển. Tổng cộng: 18 lĩnh vực, 390 tiểu mục, 167 tài liệu.
+- **Từ điển thuật ngữ:** 58 thuật ngữ có định nghĩa ngắn gọn, tìm kiếm và lọc theo lĩnh vực, bấm để mở lĩnh vực liên quan. Thuật ngữ cũng hiện ngay trong kết quả tìm kiếm.
+- **Theo dõi tiến độ học:** mỗi lĩnh vực có thanh tiến độ; tiểu mục đã xem có dấu ✓. Lưu trên trình duyệt của bạn.
+- **Tìm kiếm không cần gõ dấu:** gõ "co gian" vẫn ra "co giãn".
+- **Nút VI | EN lớn hơn, đặt ngay cạnh chữ Econ Atlas.**
+- **Giao diện sáng hơn một chút**, chữ phụ rõ hơn, viền rõ hơn.
+- **Mượt hơn:** tìm kiếm chờ bạn gõ xong mới chạy, danh sách dài chỉ vẽ phần đang nhìn thấy.
 
 ## Có gì mới trong v2.2
 
