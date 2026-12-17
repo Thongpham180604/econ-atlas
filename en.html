@@ -559,6 +559,34 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .brand{max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px)}
   .brand .diagram{min-height:0;flex:0 1 auto;max-height:none}
 }
+
+/* v2.9 · Econ Lab upgrade */
+.labguide{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035);padding:0;flex:none}
+.labguide summary{display:flex;gap:12px;align-items:baseline;padding:11px 16px;cursor:pointer;list-style:none;font-size:13.5px;color:var(--soft)}
+.labguide summary::-webkit-details-marker{display:none}
+.labguide summary::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .2s}
+.labguide:not([open]) summary::after{transform:rotate(-90deg)}
+.labguide .lg-k{font:600 10.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal);flex:none}
+.labguide ol{margin:0;padding:0 18px 14px 38px;display:grid;gap:6px;font-size:13px;color:var(--soft);line-height:1.5}
+.labguide li::marker{color:var(--teal);font-weight:700}
+.chip .cn{font:500 10.5px var(--f-mono);opacity:.6;margin-left:2px}
+.labguide summary{position:relative;padding-right:34px}.labguide summary::after{position:absolute;right:14px;top:12px;margin:0}
+.corrtbl td.cc{color:#fff;font-variant-numeric:tabular-nums;min-width:52px}
+.labtabs button{white-space:nowrap}
+.lab .lbtn{transition:background .15s,border-color .15s,transform .1s}.lab .lbtn:active{transform:translateY(1px)}
+.lab input[type=range]{accent-color:var(--teal)}
+@media (max-width:820px){
+  .labhead{gap:6px 12px;padding-top:max(10px, env(safe-area-inset-top,0px))}
+  .labtitle .eyebrow{display:none}
+  .labtitle h2{font-size:19px;line-height:1.2}
+  .labdata{font-size:12px}
+  .labtabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}
+  .labbody{padding-top:12px;gap:12px}
+  .labguide summary{flex-wrap:wrap;gap:4px 10px;padding:10px 14px}
+  .labguide ol{padding:0 14px 12px 32px}
+  .seg{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.seg button{white-space:nowrap;flex:none}
+  .calcgrid{grid-template-columns:1fr!important}
+}
 </style>
 </head>
 <body>
@@ -572,7 +600,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 <div class="ui">
   <header class="brand">
-    <span class="eyebrow">Economics atlas &amp; lab · v2.8</span>
+    <span class="eyebrow">Economics atlas &amp; lab · v2.9</span>
     <div class="titlerow"><h1>Econ <em>Atlas</em></h1><span class="lang" role="group" aria-label="Language"><a href="index.html?lang=vi" hreflang="vi" lang="vi" title="Tiếng Việt" data-lang="vi">VI</a><a href="en.html" hreflang="en" lang="en" title="English" data-lang="en" aria-current="true">EN</a></span></div>
     <p class="lede">Seventeen worlds of economics orbit a supply-and-demand core. Click any globe to open its theory, cases and readings.</p>
     <label class="search" for="q">
@@ -3723,6 +3751,99 @@ const place=()=>{if(mq.matches){if(tools.parentNode!==brand){tools.classList.add
   else if(tools.parentNode!==home){tools.classList.remove("docked");home.insertBefore(tools,hint&&hint.parentNode===home?hint:null);}};
 place();if(mq.addEventListener)mq.addEventListener("change",place);else if(mq.addListener)mq.addListener(place);
 })();
+
+/* ===== v2.9 · Econ Lab upgrade ===== */
+(function(){
+const L9={"saved": "Saved", "saveFail": "Could not save", "clear": "Clear data", "cleared": "Data cleared from the Lab.", "restoredMsg": "Reopened your last dataset: ", "corrT": "Correlation matrix", "corrP": "Pearson correlations between numeric variables. Blue: positive, pink: negative. Darker cells mean stronger relationships.", "corrMore": "Showing the first 12 numeric variables.", "moreSamples": "More sample data:", "sGrowth": "Cross-country growth (simulated)", "sDemand": "Market demand (simulated)", "sGrowthName": "Growth in 90 countries, 1990–2020 (simulated)", "sDemandName": "Monthly coffee demand (simulated, n = 120)", "guide": "How to use", "autoNote": "Results update automatically when you change a choice.", "G": {"research": ["Plan a research question and find data sources.", ["Write your research question and choose how the policy was rolled out.", "Click <b>Build research plan</b> to get an identification strategy, steps and a Stata do-file.", "Scroll to <b>Find data</b> to pick a source, download the CSV and load it in the Data tab."]], "data": ["Load, inspect and prepare your data before analysis.", ["Upload a CSV, paste a table from Excel, or click a sample dataset to try it right away.", "Create new variables with a formula, e.g. <code>lnwage = log(wage)</code>.", "Check summary statistics and the correlation matrix. Your data is remembered on this device for next time."]], "reg": ["Estimate OLS regressions with fixed effects and robust or clustered standard errors.", ["Choose the dependent variable Y.", "Tick the explanatory variables X (and fixed effects if needed). Results re-run automatically whenever you change a choice.", "Read the <b>Interpretation</b> under the table, copy the Stata command or save the table and chart."]], "did": ["Evaluate policies with difference-in-differences and event studies.", ["For 2 groups × 2 periods: choose the outcome, the treated-group variable and the post-period variable.", "For staggered panel data: choose unit, time and first-treatment year to run Callaway–Sant'Anna.", "Check the pre-treatment coefficients: values near zero make parallel trends more credible."]], "chart": ["Quickly chart the loaded data.", ["Pick a chart type: scatter, line, bar or histogram.", "Choose X, Y and an optional group. The chart redraws when you change a choice.", "Save as PNG for a report, or SVG to edit further."]], "calc": ["Quick calculators for coursework and policy analysis.", ["Edit any number and the result updates immediately.", "Use a dot for decimals, e.g. 3.5.", "15 tools: elasticity, NPV/IRR, inflation, compound interest, money multiplier, break-even, Okun, Gini, power and more."]], "sim": ["Drag the sliders to see how economic models respond.", ["Pick a model from the buttons above.", "Drag a slider; the chart and numbers change instantly.", "Try the new models: import tariffs and monopoly versus competition."]], "ai": ["Ask questions about your data.", ["Load data first.", "Ask a question or click a suggestion.", "Read the answer and double-check it in the Regression and DiD tabs."]]}, "simTabs": [["market", "Market & policy"], ["tariff", "Import tariff"], ["mono", "Monopoly vs competition"], ["solow", "Solow growth"], ["cournot", "Cournot oligopoly"], ["game", "2×2 game solver"], ["mult", "Keynesian multiplier"]], "tf": {"h": "A tariff in a small open economy", "a": "Demand intercept a", "b": "Demand slope b", "c": "Supply intercept c", "d": "Supply slope d", "pw": "World price Pw", "t": "Tariff per unit t", "noTrade": "The world price is above the autarky price: this country does not import.", "pd": "Domestic price", "qd": "Domestic demand / supply", "imp": "Imports", "cs": "Consumer surplus", "ps": "Producer surplus", "rev": "Tariff revenue", "dwl": "Deadweight loss", "chg": "Change versus free trade", "D": "Demand", "S": "Supply", "W": "World price", "WT": "World price + tariff"}, "mo": {"h": "Monopoly versus perfect competition: P = a − bQ, marginal cost c", "a": "Demand intercept a", "b": "Demand slope b", "c": "Marginal cost c", "comp": "Competition: Q, P", "mono": "Monopoly: Q, P", "cs": "Consumer surplus (competition → monopoly)", "pi": "Monopoly profit", "dwl": "Deadweight loss", "lerner": "Lerner index (P − MC)/P", "bad": "Marginal cost must be below the demand intercept.", "D": "Demand", "MR": "Marginal revenue", "MC": "Marginal cost"}, "calcs": [["cpi", "Inflation adjustment (CPI)", [["Amount", 1000], ["CPI in base year", 100], ["CPI in target year", 180]], "cpi"], ["fv", "Compound interest and future value", [["Initial principal", 10000], ["Added each year", 2000], ["Annual interest rate %", 7], ["Years", 10]], "fv"], ["mm", "Money multiplier and money supply", [["Required reserve ratio %", 3], ["Currency / deposit ratio %", 15], ["Monetary base (MB)", 1000]], "mm"], ["be", "Break-even point", [["Fixed costs", 50000], ["Price per unit", 120], ["Variable cost per unit", 70]], "be"], ["okun", "Okun's law", [["Real GDP growth %", 4], ["Potential growth %", 6], ["Okun coefficient (usually 2–3)", 2]], "okun"]], "co": {"cpi1": "Equivalent value", "cpi2": "Cumulative inflation", "cpi3": "Purchasing power of the original amount", "fv1": "Final value", "fv2": "Total contributed", "fv3": "Interest earned", "fv4": "Rule of 72: years to double", "mm1": "Money multiplier (1 + c)/(r + c)", "mm2": "Money supply M = m × MB", "be1": "Break-even quantity", "be2": "Break-even revenue", "be3": "Contribution margin per unit", "beBad": "Price must exceed variable cost", "ok1": "Predicted change in unemployment", "ok2": "Meaning", "okUp": "unemployment rises", "okDown": "unemployment falls", "years": " years", "units": " units", "pp": " pp"}, "corrTitle": "Correlation", "loc": "en-US"};
+const sleep0=f=>setTimeout(f,0);
+/* 1. downloads work on any website (falls back to a normal browser download) */
+saveFile=async function(filename,data,btn){
+  const done=()=>{if(btn){const t=btn.textContent;btn.textContent=L9.saved;setTimeout(()=>btn.textContent=t,1500);}};
+  let dl=null;try{dl=window.claude?await window.claude.use("downloads"):null;}catch(e){}
+  if(dl){try{await dl.save({filename,data});done();return;}catch(e){if(e&&e.code==="declined")return;}}
+  try{const type=/\.png$/.test(filename)?"image/png":/\.svg$/.test(filename)?"image/svg+xml":/\.csv$/.test(filename)?"text/csv;charset=utf-8":"text/plain;charset=utf-8";
+    const blob=data instanceof Blob?data:new Blob([(/\.csv$/.test(filename)?"\ufeff":"")+data],{type});const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");a.href=url;a.download=filename;a.rel="noopener";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);done();}
+  catch(e){if(btn)btn.textContent=L9.saveFail;}};
+/* 2. remember the dataset on this device */
+const DK="atlas.labdata";
+const sd0=setData;setData=function(d,name){sd0.apply(this,arguments);
+  try{const s=JSON.stringify({name:LAB.name,cols:LAB.cols,rows:LAB.rows});if(s.length<2.5e6)localStorage.setItem(DK,s);else localStorage.removeItem(DK);}catch(e){try{localStorage.removeItem(DK);}catch(_){}}};
+try{const s=localStorage.getItem(DK);if(s&&!LAB.rows.length){const d=JSON.parse(s);if(d&&d.cols&&d.rows&&d.rows.length){sd0({cols:d.cols,rows:d.rows},d.name);LAB.restored=true;}}}catch(e){}
+function clearData(){LAB.name="";LAB.cols=[];LAB.rows=[];LAB.num={};LAB.chart=null;LAB.lastReg=null;LAB.lastDid=null;try{localStorage.removeItem(DK);}catch(e){}if(typeof toast==="function")toast(L9.cleared);labRender();}
+/* 3. extra sample datasets */
+function rn(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function sampleGrowth(){const rows=[];const reg=["Châu Á","Châu Phi","Mỹ Latinh","Châu Âu","Khác"];for(let i=1;i<=90;i++){const r=reg[i%5],y0=6.5+2.8*Math.random()+(r==="Châu Âu"?1.2:r==="Châu Phi"?-0.8:0),s=Math.max(.05,Math.min(.45,.18+.07*rn()+(r==="Châu Á"?.08:0))),sch=Math.max(1,Math.min(13,(y0-5.5)*1.6+1.5*rn())),
+  pop=Math.max(-.5,1.6+.8*rn()-(r==="Châu Âu"?1.2:0)),g=Math.max(-3,3.2-.9*(y0-8)+6*(s-.2)+.18*(sch-7)-.35*pop+.9*rn());rows.push({country:"C"+String(i).padStart(2,"0"),region:r,lny1990:+y0.toFixed(3),growth:+g.toFixed(3),saving:+(s*100).toFixed(1),schooling:+sch.toFixed(1),popgrowth:+pop.toFixed(2)});}
+  return{cols:["country","region","lny1990","growth","saving","schooling","popgrowth"],rows};}
+function sampleDemand(){const rows=[];for(let t=1;t<=120;t++){const yr=2015+Math.floor((t-1)/12),m=(t-1)%12+1,inc=8+.04*t+.3*rn(),p=Math.max(20,45+.08*t+6*rn()),tp=Math.max(10,30+4*rn()),wint=[12,1,2].includes(m)?1:0,
+  lnq=4.2-.65*Math.log(p)+.9*Math.log(inc)+.25*Math.log(tp)+.12*wint+.08*rn();rows.push({month:t,year:yr,quantity:+Math.exp(lnq).toFixed(2),price:+p.toFixed(2),tea_price:+tp.toFixed(2),income:+inc.toFixed(3),winter:wint});}
+  return{cols:["month","year","quantity","price","tea_price","income","winter"],rows};}
+/* 4. correlation matrix */
+function corrHTML(){const nc=numCols().slice(0,12);if(nc.length<2)return"";const R=LAB.rows;
+  const cor=(a,b)=>{const p=R.filter(r=>r[a]!=null&&r[b]!=null);const n=p.length;if(n<3)return NaN;const ma=p.reduce((s,r)=>s+r[a],0)/n,mb=p.reduce((s,r)=>s+r[b],0)/n;let sab=0,saa=0,sbb=0;p.forEach(r=>{const x=r[a]-ma,y=r[b]-mb;sab+=x*y;saa+=x*x;sbb+=y*y;});return sab/Math.sqrt(saa*sbb);};
+  const cell=v=>{if(!isFinite(v))return`<td class="num">·</td>`;const a=Math.min(1,Math.abs(v)),col=v>=0?"91,124,255":"232,112,143";return`<td class="num cc" style="background:rgba(${col},${(a*.75).toFixed(2)})">${v.toFixed(2)}</td>`;};
+  return`<div class="lcard"><h3>${L9.corrT}</h3><p class="lmuted">${L9.corrP}${numCols().length>12?" "+L9.corrMore:""}</p><div class="tblwrap"><table class="regtbl corrtbl"><thead><tr><th></th>${nc.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${nc.map(a=>`<tr><td>${esc(a)}</td>${nc.map(b=>cell(a===b?1:cor(a,b))).join("")}</tr>`).join("")}</tbody></table></div></div>`;}
+const vd0=viewData;viewData=function(v){vd0(v);
+  const row=v.querySelector("[data-sample]");if(row){const p=row.parentNode;p.insertAdjacentHTML("beforeend",`<button class="lbtn ghost" data-s9="growth">${L9.sGrowth}</button><button class="lbtn ghost" data-s9="demand">${L9.sDemand}</button>`);
+    p.querySelectorAll("[data-s9]").forEach(b=>b.onclick=()=>{const k=b.dataset.s9;setData(k==="growth"?sampleGrowth():sampleDemand(),k==="growth"?L9.sGrowthName:L9.sDemandName);});}
+  if(LAB.rows.length){const sv=v.querySelector("#labSaveCsv");if(sv){const b=document.createElement("button");b.className="lbtn ghost";b.textContent=L9.clear;b.onclick=clearData;sv.after(b);}
+    const cards=v.querySelectorAll(":scope > .lcard");const stats=[...cards].find(c=>c.querySelector("table"));if(stats)stats.insertAdjacentHTML("afterend",corrHTML());}};
+/* 5. regression: sensible defaults and automatic re-run */
+const ID=/^(id|.*_id|code|country|province|unit|firm|year|month|t|time)$/i;
+const vr0=viewReg;viewReg=function(v){vr0(v);const btn=v.querySelector("#rgRun");if(!btn)return;
+  if(!regState.x.length&&!regState.fe.length&&!LAB.lastReg){const boxes=[...v.querySelectorAll(".chkgrid input:not([data-fe])")].filter(i=>!ID.test(i.value)).slice(0,2);boxes.forEach(i=>i.checked=true);if(boxes.length){boxes[0].dispatchEvent(new Event("change"));btn.click();}}
+  const card=btn.closest(".lcard");if(card&&!card.querySelector(".autonote"))card.insertAdjacentHTML("beforeend",`<p class="lmuted small autonote">${L9.autoNote}</p>`);
+  if(!v.__auto9){v.__auto9=true;v.addEventListener("change",e=>{if(labTab!=="reg"||!e.target.closest(".regui"))return;sleep0(()=>{const b=$("#rgRun");if(!b)return;if(regState.x.length||regState.fe.length){if(regState.se!=="cluster"||regState.cluster)b.click();}});});}};
+/* 6. charts: draw straight away and redraw on change */
+const vc0=viewChart;viewChart=function(v){vc0(v);const b=v.querySelector("#cRun");if(!b)return;if(!LAB.chart&&LAB.rows.length)b.click();
+  v.querySelectorAll("#cX,#cY,#cG,#cB").forEach(el=>el.addEventListener("change",()=>b.click()));};
+/* 7. more calculators */
+const C=L9.co,big=x=>!isFinite(x)?"·":Math.abs(x)>=1e4?Math.round(x).toLocaleString(L9.loc):fmtN(x,Math.abs(x)>=100?0:2);
+const RUN={cpi:([m,a,b])=>[[C.cpi1,big(m*b/a)],[C.cpi2,fmtN((b/a-1)*100,1)+"%"],[C.cpi3,big(m*a/b)]],
+ fv:([p,c,r,n])=>{const i=r/100,g=Math.pow(1+i,n),fv=p*g+(i?c*(g-1)/i:c*n),tot=p+c*n;return[[C.fv1,big(fv)],[C.fv2,big(tot)],[C.fv3,big(fv-tot)],[C.fv4,r>0?fmtN(72/r,1)+C.years:"·"]];},
+ mm:([r,c,mb])=>{r/=100;c/=100;const m=(1+c)/(r+c);return[[C.mm1,fmtN(m,2)],[C.mm2,big(m*mb)]];},
+ be:([f,p,v])=>p<=v?[[C.be3,C.beBad]]:[[C.be1,big(Math.ceil(f/(p-v)))+C.units],[C.be2,big(Math.ceil(f/(p-v))*p)],[C.be3,big(p-v)]],
+ okun:([g,gp,k])=>{const du=-(g-gp)/k;return[[C.ok1,(du>0?"+":"")+fmtN(du,2)+C.pp],[C.ok2,du>0?C.okUp:du<0?C.okDown:"·"]];}};
+L9.calcs.forEach(([id,t,f,k])=>{if(!CALCS.some(c=>c.id===id))CALCS.push({id,t,f,run:RUN[k]});});
+/* 8. more simulators */
+function simTariff(b){const T=L9.tf;b.innerHTML=`<div class="lgrid2"><div class="lcard"><h3>${T.h}</h3>${slider("ta",T.a,50,200,1,120)}${slider("tb",T.b,.2,3,.05,1)}${slider("tc",T.c,0,60,1,10)}${slider("td",T.d,.2,3,.05,1)}${slider("tw",T.pw,5,100,1,40)}${slider("tt",T.t,0,40,1,10)}<div class="calcout" id="tOut"></div></div><div class="lcard"><div class="chartbox" id="tCh"></div></div></div>`;
+  wireSliders(b,()=>{const a=val("ta"),bb=val("tb"),c=val("tc"),d=val("td"),pw=val("tw"),t=val("tt");const Pa=(a*d+c*bb)/(bb+d);
+    const at=P=>{P=Math.min(P,Pa);const Qd=Math.max(0,(a-P)/bb),Qs=Math.max(0,(P-c)/d);return{P,Qd,Qs,M:Math.max(0,Qd-Qs),CS:.5*(a-P)*Qd,PS:.5*Math.max(0,P-c)*Qs};};
+    const f=at(pw),r=at(pw+t),rev=t*r.M,dwl=(f.CS+f.PS)-(r.CS+r.PS+rev);const qmax=a/bb;
+    if(pw>=Pa){$("#tOut").innerHTML=`<div class="co"><span>${T.chg}</span><b>${T.noTrade}</b></div>`;}
+    else $("#tOut").innerHTML=[[T.pd,`${fmtN(f.P,1)} → ${fmtN(r.P,1)}`],[T.qd,`${fmtN(r.Qd,1)} / ${fmtN(r.Qs,1)}`],[T.imp,`${fmtN(f.M,1)} → ${fmtN(r.M,1)}`],[T.cs,`${fmtN(f.CS,1)} → ${fmtN(r.CS,1)}`],[T.ps,`${fmtN(f.PS,1)} → ${fmtN(r.PS,1)}`],[T.rev,fmtN(rev,1)],[T.dwl,fmtN(Math.max(0,dwl),1)]].map(([k,v])=>`<div class="co"><span>${k}</span><b>${v}</b></div>`).join("");
+    const ser=[{type:"line",name:T.D,color:"#5b7cff",pts:[[0,a],[qmax,0]]},{type:"line",name:T.S,color:"#e8b24a",pts:[[0,c],[qmax,c+d*qmax]]},{type:"line",name:T.W,color:"#45c1b4",pts:[[0,pw],[qmax,pw]]}];
+    if(t>0&&pw<Pa)ser.push({type:"line",name:T.WT,color:"#e8708f",dash:true,pts:[[0,Math.min(pw+t,Pa)],[qmax,Math.min(pw+t,Pa)]]});
+    if(pw<Pa)ser.push({type:"points",color:"#ece8e1",r:5,pts:[[r.Qs,r.P],[r.Qd,r.P]]});$("#tCh").innerHTML=plotSVG({xlab:"Q",ylab:"P",series:ser});});}
+function simMono(b){const T=L9.mo;b.innerHTML=`<div class="lgrid2"><div class="lcard"><h3>${T.h}</h3>${slider("oa",T.a,40,200,1,120)}${slider("ob",T.b,.2,3,.05,1)}${slider("oc",T.c,0,100,1,30)}<div class="calcout" id="oOut"></div></div><div class="lcard"><div class="chartbox" id="oCh"></div></div></div>`;
+  wireSliders(b,()=>{const a=val("oa"),bb=val("ob"),c=val("oc");if(c>=a){$("#oOut").innerHTML=`<div class="co"><span>!</span><b>${T.bad}</b></div>`;$("#oCh").innerHTML="";return;}
+    const Qc=(a-c)/bb,Qm=Qc/2,Pm=(a+c)/2,CSc=.5*(a-c)*Qc,CSm=.5*(a-Pm)*Qm,pi=(Pm-c)*Qm,dwl=.5*(Pm-c)*(Qc-Qm);
+    $("#oOut").innerHTML=[[T.comp,`${fmtN(Qc,1)}, ${fmtN(c,1)}`],[T.mono,`${fmtN(Qm,1)}, ${fmtN(Pm,1)}`],[T.cs,`${fmtN(CSc,1)} → ${fmtN(CSm,1)}`],[T.pi,fmtN(pi,1)],[T.dwl,fmtN(dwl,1)],[T.lerner,fmtN((Pm-c)/Pm,2)]].map(([k,v])=>`<div class="co"><span>${k}</span><b>${v}</b></div>`).join("");
+    const qmax=a/bb;$("#oCh").innerHTML=plotSVG({xlab:"Q",ylab:"P",series:[{type:"line",name:T.D,color:"#5b7cff",pts:[[0,a],[qmax,0]]},{type:"line",name:T.MR,color:"#45c1b4",dash:true,pts:[[0,a],[qmax/2,0]]},{type:"line",name:T.MC,color:"#e8b24a",pts:[[0,c],[qmax,c]]},{type:"points",color:"#ece8e1",r:5,pts:[[Qm,Pm],[Qc,c]]}]});});}
+viewSim=function(v){v.innerHTML=`<div class="seg">${L9.simTabs.map(([k,l])=>`<button data-s="${k}" aria-pressed="${simTab===k}">${l}</button>`).join("")}</div><div id="simBody"></div>`;
+  v.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{simTab=b.dataset.s;viewSim(v);});
+  ({market:simMarket,tariff:simTariff,mono:simMono,solow:simSolow,cournot:simCournot,game:simGame,mult:simMult}[simTab]||simMarket)($("#simBody"));};
+/* 9. a short guide on every tab, and the active tab kept in view */
+let gOpen=innerWidth>820;try{const k=localStorage.getItem("atlas.labGuide");if(k)gOpen=k!=="0";}catch(e){}
+function addGuide(v){const g=L9.G[labTab];if(!v||v.id!=="labView"||!g||v.querySelector(".labguide"))return;{v.insertAdjacentHTML("afterbegin",`<details class="labguide"${gOpen?" open":""}><summary><span class="lg-k">${L9.guide}</span><span class="lg-t">${g[0]}</span></summary><ol>${g[1].map(s=>`<li>${s}</li>`).join("")}</ol></details>`);
+    v.querySelector(".labguide").addEventListener("toggle",e=>{gOpen=e.target.open;try{localStorage.setItem("atlas.labGuide",gOpen?"1":"0");}catch(_){}});}}
+viewResearch=(f=>function(v){f(v);addGuide(v);})(viewResearch);viewData=(f=>function(v){f(v);addGuide(v);})(viewData);viewReg=(f=>function(v){f(v);addGuide(v);})(viewReg);
+viewDid=(f=>function(v){f(v);addGuide(v);})(viewDid);viewChart=(f=>function(v){f(v);addGuide(v);})(viewChart);viewCalc=(f=>function(v){f(v);addGuide(v);})(viewCalc);viewSim=(f=>function(v){f(v);addGuide(v);})(viewSim);
+const lr0=labRender;labRender=function(){lr0.apply(this,arguments);addGuide($("#labView"));
+  const act=$("#labTabs").querySelector('[aria-selected="true"]');if(act&&act.scrollIntoView)try{act.scrollIntoView({block:"nearest",inline:"center"});}catch(e){}};
+const lo0=labOpen;labOpen=function(tab){lo0.apply(this,arguments);if(LAB.restored&&LAB.rows.length&&typeof toast==="function"){LAB.restored=false;toast(L9.restoredMsg+LAB.name);}};
+})();
+/* ===== v2.9 · type chips (All / Papers / Books) always show their result ===== */
+(function(){const chips=document.getElementById("chips");if(!chips)return;
+  const cnt=t=>t==="all"?LIB.length:LIB.filter(i=>i.type===t).length;
+  chips.querySelectorAll(".chip").forEach(c=>{if(!c.querySelector(".cn"))c.insertAdjacentHTML("beforeend",` <span class="cn">${cnt(c.dataset.type)}</span>`);});
+  chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;
+    if(activeField&&activeTab!=="reading"&&!qEl.value){activeTab="reading";showField(activeField,"reading");}
+    if(panelEl.classList.contains("collapsed"))setPanel(true);
+    requestAnimationFrame(()=>{try{const it=b.dataset.type!=="all"&&!qEl.value?list.querySelector(".item"):null;if(it){const lp=list.querySelector("details.lpath, .lpath");list.scrollTop=Math.max(0,it.offsetTop-list.offsetTop-12);}else list.scrollTop=0;}catch(_){}});});
+})();
+
 </script>
 </body>
 </html>

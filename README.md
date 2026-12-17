@@ -1,4 +1,4 @@
-# Econ Atlas v2.8 — hướng dẫn đưa website lên mạng
+# Econ Atlas v2.9 — hướng dẫn đưa website lên mạng
 
 Website là một thư mục tĩnh: `index.html` (tiếng Việt), `en.html` (tiếng Anh) cùng vài file phụ (biểu tượng, `sw.js` cho chế độ ngoại tuyến, `404.html`). Luôn tải **cả thư mục** lên. Không cần server, không cần cài đặt, không cần tài khoản Claude.
 
@@ -57,6 +57,21 @@ Bấm đúp mở `index.html` bằng Chrome, Safari hoặc Edge là chạy. Tìm
 
 
 
+
+## Có gì mới trong v2.9 (nâng cấp Econ Lab)
+
+- **Sửa lỗi quan trọng:** các nút "Lưu CSV / PNG / SVG" trong Lab trước đây chỉ chạy bên trong Claude; giờ tải file bình thường trên mọi trình duyệt (Netlify, máy tính, điện thoại). File CSV mở đúng tiếng Việt trong Excel.
+- **Hướng dẫn "Cách dùng"** ở đầu mỗi tab của Lab (3 bước ngắn), bấm để thu gọn hoặc mở ra.
+- **Hồi quy tự chạy:** khi mở tab Hồi quy, Lab tự chọn sẵn 2 biến giải thích hợp lý và chạy luôn; mỗi lần tick hoặc đổi lựa chọn, kết quả tự cập nhật.
+- **Biểu đồ tự vẽ** ngay khi mở tab và vẽ lại khi đổi biến.
+- **Dữ liệu được nhớ lại** trên máy cho lần mở sau, có nút *Xoá dữ liệu*.
+- **Ma trận tương quan** có tô màu trong tab Dữ liệu.
+- **2 bộ dữ liệu mẫu mới:** tăng trưởng 90 nước (thử hội tụ Solow) và cầu cà phê theo tháng (thử ước lượng độ co giãn log-log).
+- **5 công cụ tính mới** (tổng 15): điều chỉnh lạm phát theo CPI, lãi kép, số nhân tiền, điểm hoà vốn, định luật Okun. Số lớn hiển thị có dấu phân cách hàng nghìn.
+- **2 mô phỏng mới** (tổng 7): thuế quan nhập khẩu trong nền kinh tế nhỏ, độc quyền so với cạnh tranh (có tổn thất vô ích và chỉ số Lerner).
+- Lab gọn hơn trên điện thoại: tiêu đề nhỏ lại, thanh tab cuộn ngang và tự đưa tab đang chọn vào giữa.
+- Nút **Tất cả / Bài báo / Sách** cạnh ô tìm kiếm: bấm là bảng tài liệu mở ra và hiện ngay danh sách đã lọc, kèm số lượng trên mỗi nút.
+- Sửa vài chữ tiếng Anh còn sót trong bản tiếng Việt.
 
 ## Có gì mới trong v2.8
 
