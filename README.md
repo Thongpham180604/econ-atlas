@@ -1,6 +1,6 @@
-# Econ Atlas v2.5 — hướng dẫn đưa website lên mạng
+# Econ Atlas v2.6 — hướng dẫn đưa website lên mạng
 
-Toàn bộ website nằm trong **một file duy nhất: `index.html`**. Không cần server, không cần cài đặt, không cần tài khoản Claude.
+Website là một thư mục tĩnh: `index.html` (tiếng Việt), `en.html` (tiếng Anh) cùng vài file phụ (biểu tượng, `sw.js` cho chế độ ngoại tuyến, `404.html`). Luôn tải **cả thư mục** lên. Không cần server, không cần cài đặt, không cần tài khoản Claude.
 
 ## Cách nhanh nhất (2 phút): Netlify Drop
 
@@ -57,6 +57,13 @@ Bấm đúp mở `index.html` bằng Chrome, Safari hoặc Edge là chạy. Tìm
 
 
 
+
+## Có gì mới trong v2.6
+
+- **Thêm 6 chủ đề mới:** kinh tế học thực nghiệm (Hành vi), nền tảng số và hiệu ứng mạng (Lý thuyết trò chơi), hệ thống đồng đô la (Quốc tế), ngành dược (Y tế), giao thông đô thị (Đô thị), truyền thông và chính trị (Kinh tế chính trị), kèm 11 tài liệu đọc mới.
+- **Sửa lỗi:** 4 lĩnh vực Quốc tế, Kinh tế chính trị, Y tế, Đô thị trước đây bị mất các chủ đề bổ sung từ v2.3. Nay mỗi lĩnh vực đủ 7 chủ đề. Tổng cộng 420 tiểu mục, 178 tài liệu.
+- **Dòng thời gian** (nút "⌛ Dòng thời gian" hoặc phím `T`): toàn bộ 178 tài liệu xếp theo năm, chia theo thế kỷ, lọc được Sách/Bài báo, bấm để mở lĩnh vực.
+- **Chế độ nhẹ** (nút "⚡ Chế độ nhẹ"): giảm khung hình và độ phân giải 3D cho máy yếu, pin yếu. Tự bật trên máy cấu hình thấp.
 
 ## Có gì mới trong v2.5
 
