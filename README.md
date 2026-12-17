@@ -1,4 +1,4 @@
-# Econ Atlas v2.7 — hướng dẫn đưa website lên mạng
+# Econ Atlas v2.8 — hướng dẫn đưa website lên mạng
 
 Website là một thư mục tĩnh: `index.html` (tiếng Việt), `en.html` (tiếng Anh) cùng vài file phụ (biểu tượng, `sw.js` cho chế độ ngoại tuyến, `404.html`). Luôn tải **cả thư mục** lên. Không cần server, không cần cài đặt, không cần tài khoản Claude.
 
@@ -57,6 +57,11 @@ Bấm đúp mở `index.html` bằng Chrome, Safari hoặc Edge là chạy. Tìm
 
 
 
+
+## Có gì mới trong v2.8
+
+- **Thanh công cụ dễ thấy hơn:** trên máy tính, các nút không còn nằm chìm ở góc dưới mà được gom vào một khung ngay dưới ô tìm kiếm, chia 2 nhóm: tính năng (Lab, Thuật ngữ, Dòng thời gian, Cài ứng dụng) và *Góc nhìn* (Di chuyển, Xoay, Về giữa, Chế độ nhẹ). Nút to hơn, rõ hơn.
+- Trên điện thoại, các nút cũng được xếp lại thành 2 hàng theo cùng 2 nhóm.
 
 ## Có gì mới trong v2.7
 
