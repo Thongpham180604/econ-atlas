@@ -60,10 +60,9 @@ Bấm đúp mở `index.html` bằng Chrome, Safari hoặc Edge là chạy. Tìm
 
 ## Có gì mới trong v2.7
 
-- **Nhánh chủ đề 3D:** bấm vào một lĩnh vực, quả cầu đó mọc ra các nhánh đánh số, mỗi nhánh là một chủ đề. Rê chuột để xem tên, bấm để mở thẳng chủ đề đó ở bảng bên phải. Trang chủ vẫn gọn như cũ, nhánh chỉ hiện ở lĩnh vực đang mở.
-- Vòng ngoài mỗi nút số cho biết bạn đã xem bao nhiêu phần của chủ đề; xem hết thì nút chuyển thành dấu ✓.
-- Trên điện thoại, nút số to hơn và vùng chạm rộng hơn; quả cầu tự canh vào khoảng trống giữa thanh công cụ và bảng nội dung.
-- **Nhẹ hơn:** 17 quả cầu dùng chung một bộ hình khối và ít đa giác hơn, đỡ tốn bộ nhớ đồ hoạ. Ở chế độ nhẹ hoặc khi máy bật "giảm chuyển động", nhánh không có hiệu ứng tia sáng.
+- **Nhẹ hơn:** 17 quả cầu dùng chung một bộ hình khối với ít đa giác hơn, đỡ tốn bộ nhớ đồ hoạ, nhất là trên điện thoại.
+- **Sửa lỗi trên điện thoại:** khi mở một lĩnh vực, quả cầu không còn bị nút tên lĩnh vực ở mép bảng che mất.
+- (Đã thử thêm nhánh chủ đề quanh quả cầu nhưng bỏ đi để giữ giao diện gọn.)
 
 ## Có gì mới trong v2.6
 
