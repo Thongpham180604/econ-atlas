@@ -1,4 +1,4 @@
-# Econ Atlas v2.9 — hướng dẫn đưa website lên mạng
+# Econ Atlas v3.0 — hướng dẫn đưa website lên mạng
 
 Website là một thư mục tĩnh: `index.html` (tiếng Việt), `en.html` (tiếng Anh) cùng vài file phụ (biểu tượng, `sw.js` cho chế độ ngoại tuyến, `404.html`). Luôn tải **cả thư mục** lên. Không cần server, không cần cài đặt, không cần tài khoản Claude.
 
@@ -57,6 +57,17 @@ Bấm đúp mở `index.html` bằng Chrome, Safari hoặc Edge là chạy. Tìm
 
 
 
+
+## Có gì mới trong v3.0 (đọc dễ, nội dung đầy đủ, điều hướng)
+- **Nút Quay lại** ở đầu bảng nội dung và trong Lab (trên điện thoại). Nút Back của trình duyệt, chuột (nút bên hông) và cử chỉ vuốt trên Mac/điện thoại đều đóng lớp trên cùng theo thứ tự: cửa sổ → Lab → lĩnh vực.
+- **Vuốt sang phải** trên điện thoại để thoát lĩnh vực, Lab hoặc cửa sổ đang mở.
+- **Đọc sâu**: mỗi chủ đề (121 chủ đề ở 16 lĩnh vực, trừ Phương pháp vốn đã chi tiết) có bài kiểu bách khoa: định nghĩa, giải thích nhiều đoạn, ví dụ cụ thể, hiểu lầm thường gặp và các thuật ngữ liên quan (bấm để tìm).
+- **Từ điển thuật ngữ**: 101 thuật ngữ, mỗi thuật ngữ có định nghĩa ngắn, phần giải thích và ví dụ cụ thể; xếp theo lĩnh vực (hoặc A–Z). Thẻ ôn tập cũng hiện ví dụ ở mặt sau.
+- **Kệ sách ở trang chủ** (178 tài liệu) xếp theo lĩnh vực, có hàng nút nhảy nhanh tới từng lĩnh vực.
+- **Nút Aa (tùy chỉnh đọc)** ở góc bảng nội dung: 4 cỡ chữ và 3 nền (Tối, Dịu, Giấy sáng). Lựa chọn được nhớ trên máy (localStorage "atlas.read").
+- Giao diện dịu mắt hơn: nền bảng đặc hơn (bớt sao nhấp nháy xuyên qua), chữ sáng và giãn dòng hơn, nhãn nhỏ dùng phông dễ đọc.
+- Biểu đồ: sửa nút phóng to bị lệch ra ngoài khung, chữ trên biểu đồ to và rõ hơn, nhãn cột không còn chồng lên nhau.
+- Bộ nhớ đệm offline đổi sang "atlas-v3.0".
 
 ## Có gì mới trong v2.9 (nâng cấp Econ Lab)
 
