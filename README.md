@@ -1,4 +1,4 @@
-# Econ Atlas v2.6 — hướng dẫn đưa website lên mạng
+# Econ Atlas v2.7 — hướng dẫn đưa website lên mạng
 
 Website là một thư mục tĩnh: `index.html` (tiếng Việt), `en.html` (tiếng Anh) cùng vài file phụ (biểu tượng, `sw.js` cho chế độ ngoại tuyến, `404.html`). Luôn tải **cả thư mục** lên. Không cần server, không cần cài đặt, không cần tài khoản Claude.
 
@@ -57,6 +57,13 @@ Bấm đúp mở `index.html` bằng Chrome, Safari hoặc Edge là chạy. Tìm
 
 
 
+
+## Có gì mới trong v2.7
+
+- **Nhánh chủ đề 3D:** bấm vào một lĩnh vực, quả cầu đó mọc ra các nhánh đánh số, mỗi nhánh là một chủ đề. Rê chuột để xem tên, bấm để mở thẳng chủ đề đó ở bảng bên phải. Trang chủ vẫn gọn như cũ, nhánh chỉ hiện ở lĩnh vực đang mở.
+- Vòng ngoài mỗi nút số cho biết bạn đã xem bao nhiêu phần của chủ đề; xem hết thì nút chuyển thành dấu ✓.
+- Trên điện thoại, nút số to hơn và vùng chạm rộng hơn; quả cầu tự canh vào khoảng trống giữa thanh công cụ và bảng nội dung.
+- **Nhẹ hơn:** 17 quả cầu dùng chung một bộ hình khối và ít đa giác hơn, đỡ tốn bộ nhớ đồ hoạ. Ở chế độ nhẹ hoặc khi máy bật "giảm chuyển động", nhánh không có hiệu ứng tia sáng.
 
 ## Có gì mới trong v2.6
 
@@ -131,4 +138,12 @@ Trang này nằm trong kho GitHub `econ-atlas`. Sau khi đã nối Netlify với
 2. Bấm **Commit changes**.
 3. Khoảng 30 giây sau Netlify tự cập nhật website. Không cần tải file lên Netlify nữa.
 
-Nối Netlify với GitHub (một lần): vào https://app.netlify.com → **Add new project → Import an existing project → GitHub** → chọn kho `econ-atlas` → để trống *Build command*, *Publish directory* là `.` → **Deploy**.
+Nối Netlify với GitHub (một lần, giữ nguyên link cũ):
+
+1. Vào https://app.netlify.com, mở site/project Econ Atlas hiện có.
+2. Vào **Project configuration** (bản cũ gọi là *Site configuration*) → **Build & deploy** → **Continuous deployment** → bấm **Link repository**.
+3. Chọn **GitHub**, đăng nhập và cho phép Netlify truy cập kho `econ-atlas` (kho đang ở chế độ riêng tư nên phải cấp quyền cho đúng kho này).
+4. Branch: `main`. Để trống *Build command*. *Publish directory*: `.` → **Save / Deploy**.
+5. Kiểm tra: tab **Deploys** sẽ hiện một bản deploy mới ghi "from main". Từ đây mỗi lần kho GitHub có thay đổi, website tự cập nhật sau khoảng 30 giây.
+
+Nếu không thấy nút *Link repository*: tạo project mới bằng **Add new project → Import an existing project → GitHub** → chọn `econ-atlas` → cùng cài đặt như trên, rồi đổi tên project cho giống link cũ (xoá project cũ trước để lấy lại tên).

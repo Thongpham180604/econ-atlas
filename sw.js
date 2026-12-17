@@ -2,7 +2,7 @@
    Pages: network first (so updates show at once), cached copy when offline.
    Libraries and fonts from CDNs: cache first (they never change at a pinned version).
    Live data (OpenAlex, World Bank) is never cached. */
-const V = "atlas-v2.6";
+const V = "atlas-v2.7";
 const CORE = ["./", "./index.html", "./en.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 const CDN = /^https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
